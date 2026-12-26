@@ -108,17 +108,36 @@ function viewRank(f){let n='101-0 124-0 153-1 51-1 26-0 101-1 54-1 36-0 83-0 136
 function album(){main.innerHTML=`<section><small>Семейный архив и иллюстрации</small><div class=row><h1>Фотоальбом</h1><a href="#films">Смотреть видео ↗</a></div><div class=tools><input placeholder="Найти поездку" type=search><select><option value="">Все направления</option>${groups.filter(g=>allPhotos.some(o=>o.d.g===g)).map(g=>'<option>'+g+'</option>').join('')}</select><select id=sort aria-label="Сортировка"><option>Сначала достопримечательности</option><option>По названию от А до Я</option><option>По названию от Я до А</option><option>Сначала пейзажи и виды</option></select><select id=origin aria-label="Источник фото"><option>Все фотографии</option><option>Только семейные</option><option>Wikimedia Commons</option></select><span></span></div><div class=mosaic></div></section>`
 function filter(){let g=$('main select').value,q=$('input').value.trim().toLowerCase(),m=$('#origin').selectedIndex,k=$('#sort').selectedIndex,arr=allPhotos.filter(({d})=>(!m||Boolean(credits[d.i])===(m===2))&&(!g||g===d.g)&&(d.t+' '+d.g+' '+(credits[d.i]?.[0]||'')).toLowerCase().includes(q));arr.sort((a,b)=>k===0?rank(a.f)-rank(b.f):k===3?viewRank(a.f)-viewRank(b.f):(k===2?-1:1)*a.d.t.localeCompare(b.d.t,'ru'));$('.tools>span').textContent='Кадров — '+arr.length;showPhotos($('.mosaic'),arr)}
 $('.tools').oninput=filter;filter()}
+const vistas={"26": ["Башни Сан-Джиминьяно на закате", 23, "Julian Lupyan", "CC0", "https://commons.wikimedia.org/wiki/File:The_Towers_of_San_Gimignano_at_Sunset_from_the_Rocca_of_Montestaffoli.jpg", "https://creativecommons.org/publicdomain/zero/1.0/deed.en"], "124": ["Гора Левитана в Плёсе", 39, "Новинская Г.", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%B0_%D0%9B%D0%B5%D0%B2%D0%B8%D1%82%D0%B0%D0%BD%D0%B0.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], "85": ["Зальцбург с высоты крепости", 52, "Nikolay Komarov", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Salzburg_view_from_the_castle.jpg", "https://creativecommons.org/licenses/by-sa/4.0"], "99": ["Часовая башня в Граце", 49, "C.Stadler/Bwag", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Graz_-_Uhrturm_(c).JPG", "https://creativecommons.org/licenses/by-sa/4.0"], "101": ["Острова озера Изео", 48, "pacj", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Lago_d%27iseo,Monte_Isola,e_l%27isola_di_Loreto,vista_dalla_sponda_bergamasca_-_panoramio.jpg", "https://creativecommons.org/licenses/by/3.0"]}
 function home(){
-main.innerHTML=`<div class=cover><div class=intro><small>Семейный путевой журнал</small><h1>Автопутешествия<br>семьи <em>Малининых</em></h1><p>От башен Тосканы до берегов Волги. Открывайте наши дневники, выбирайте остановки на карте и собирайте свою поездку.</p><div class=actions><a class=pill href="#map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Открыть карту</a><a href="#library">Читать дневники →</a></div></div><div class=picture><a class=caption></a><div class=turn><button aria-label="Предыдущая поездка">←</button><span></span><button aria-label="Следующая поездка">→</button></div></div><img class=sprig src="media/branch.svg" alt=""></div>
+main.innerHTML=`<div class=cover><div class=intro><small>Семейный путевой журнал</small><h1>Автопутешествия<br>семьи <em>Малининых</em></h1><p>От башен Тосканы до берегов Волги. Открывайте наши дневники, выбирайте остановки на карте и собирайте свою поездку.</p><div class=actions><a class=pill href="#map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Открыть карту</a><a href="#library">Читать дневники →</a></div></div><div class=picture><div class="vistaCredit"></div><a class=caption></a><div class=turn><button aria-label="Предыдущая поездка">←</button><span></span><button aria-label="Следующая поездка">→</button></div></div><img class=sprig src="media/branch.svg" alt=""></div>
 <section class=picks><div class=row><div><small>Три поездки для вдохновения</small><h2>Из путевых дневников</h2></div><a href="#library">Все статьи →</a></div>${grid([101,124,84])}</section>
 <div id=mapHome></div>
 <section><div class=row><div><small>Моменты в пути</small><h2>Семейный альбом</h2></div><a href="#album">Все фотографии →</a></div><div class=mosaic></div></section>
 <div class=quote><small>Галина · О семье</small><h2>«Главное выйти из дома и в путь!»</h2><a href="#story2">Знакомьтесь с нашей семьёй →</a></div>`
 let i=0;function slide(){const [id,country]=[[26,'Италия'],[124,'Россия'],[85,'Австрия'],[99,'Австрия'],[101,'Италия']][i],d=by(id)
-$('.picture').style.backgroundImage='linear-gradient(0deg,#111e24b8,transparent 36%),url(media/'+d.f[0]+')'
-$('.caption').href=link(d);$('.caption').textContent=d.t+', '+country+' ↗';$('.turn span').textContent='0'+(i+1)+' / 05'}
+const [alt,pos,author,license,url,licurl]=vistas[id],box=$('.picture')
+const img=new Image()
+img.className='vista';img.alt=alt;img.fetchPriority='high'
+img.style.objectPosition=pos+'% 50%'
+img.sizes='(max-width:680px) 100vw, (max-width:1200px) 850px, 71vw'
+img.srcset='media/vista-'+id+'-960.jpg 960w, media/vista-'+id+'-1920.jpg 1920w'
+img.onerror=()=>{img.onerror=null;img.removeAttribute('srcset');img.src=pic(d.f[0]);if(i===img.slotIndex)box.querySelector('.vistaCredit').hidden=true}
+img.slotIndex=i
+const previous=box.querySelector('.vista')
+const credit=box.querySelector('.vistaCredit')
+const paint=()=>{if(box.pending!==img)return
+previous?.remove();box.prepend(img)
+$('.caption').href=link(d);$('.caption').textContent=d.t+', '+country+' ↗';$('.turn span').textContent='0'+(i+1)+' / 05'
+credit.hidden=img.src.endsWith(d.f[0])
+credit.innerHTML='<a target="_blank" rel="noreferrer" href="'+url+'">Фото · '+esc(author)+'</a> · <a target="_blank" rel="noreferrer" href="'+licurl+'">'+license+'</a>'}
+box.pending=img
+if(previous)img.onload=paint
+img.src='media/vista-'+id+'-1920.jpg'
+if(!previous)paint()
+}
 $('.turn').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{i=(i+(j?1:4))%5;slide()});slide()
-showPhotos($('.mosaic'),[153,99,102,145,26,143].map(i=>({d:by(i),f:by(i).f[1]||by(i).f[0]})))
+showPhotos($('.mosaic'),[153,99,102,145,26,143].map(i=>({d:by(i),f:by(i).f[i===26?0:1]||by(i).f[0]})))
 atlas(null,$('#mapHome'))}
 function enhance(d){
 if(d.filmNote){let a=$('article small');a.innerHTML='<a href="#library/К видео">К видео</a> · '+esc(d.g)}
