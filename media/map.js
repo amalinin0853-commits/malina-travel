@@ -56,10 +56,12 @@ $('#euro').onclick=()=>{$('#reset').click();$('h2').textContent='Европа';a
 function zoom(f,a=w/2,b=h/2){let z=Math.max(2,Math.min(80000,s*f));x+=(a-w/2)*(1/s-1/z);y-=(b-h/2)*(1/s-1/z);s=z;draw()}
 $('.zoom').children[0].onclick=()=>zoom(2);$('.zoom').children[1].onclick=()=>zoom(.5)
 c.onwheel=e=>{if(root!==main&&!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY>0?.77:1.3,e.offsetX,e.offsetY)}
-c.onpointerdown=e=>{drag=[e.offsetX,e.offsetY,x,y];c.setPointerCapture(e.pointerId)}
+let tapPoint=null
+c.onpointerdown=e=>{tapPoint=null;drag=[e.offsetX,e.offsetY,x,y];c.setPointerCapture(e.pointerId)}
 c.onpointermove=e=>{if(!drag)return;x=drag[2]-(e.offsetX-drag[0])/s;y=drag[3]+(e.offsetY-drag[1])/s;draw()}
 c.onpointercancel=()=>drag=null
-c.onpointerup=e=>{if(!drag)return;let dist=Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1]);drag=null;if(dist>5)return;const distance=o=>Math.hypot(o.a-e.offsetX,o.b-e.offsetY)
+c.onpointerup=e=>{if(!drag)return;let dist=Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1]);drag=null;if(dist<=5)tapPoint=[e.offsetX,e.offsetY]}
+c.onclick=()=>{if(!tapPoint)return;const [px,py]=tapPoint;tapPoint=null;const distance=o=>Math.hypot(o.a-px,o.b-py)
 let t=nodes.filter(o=>distance(o)<(o.n>1?21:17)).sort((a,b)=>distance(a)-distance(b))[0]
 if(!t){selected=null;show(arr);draw();return}
 if(t.n>1||s<900){
